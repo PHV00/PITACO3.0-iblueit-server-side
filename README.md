@@ -1,63 +1,32 @@
-## I Blue It 5.0 Server Side 🐬
+# I Blue It 5.0 Server Side — extensão PITACO 3.0
 
-## Sobre
-Esta aplicação *BackEnd/API* foi desenvolvida baseando-se na azure-functions para criação de rotas especializadas.
+API HTTP do ecossistema [UDESC-LARVA](https://github.com/UDESC-LARVA), estendida para aquisição, persistência e consulta de dados PITACO 3.0. [Portal e RFC](https://github.com/PHV00/RFC-IBlueIt-Pitaco3.0-Multimodal) · [Arquitetura](https://github.com/PHV00/RFC-IBlueIt-Pitaco3.0-Multimodal/blob/main/docs/ARQUITETURA.md) · [Observabilidade](https://github.com/PHV00/RFC-IBlueIt-Pitaco3.0-Multimodal/blob/main/docs/OBSERVABILIDADE.md).
 
-### Documentação em POSTMAN
-Caso queira exemplos de requisições e uma documentação mais detalhada, siga os seguintes passos:
-1. Acesso a [Documentação](https://documenter.getpostman.com/view/10306115/Uz5DoweB)
-2. Instale o [Postman](https://www.postman.com/downloads/)
-3. Dentro do Postman, vá em File->Import
-4. Importe o arquivo que se encontra na pasta **utils** deste repositório (*BlueApiFunc.postman_collection.json*)
+## Contribuição e arquitetura
 
-## Tecnologias e Bibliotecas Utilizadas
-- [Node.js](https://nodejs.org/en/) 12.16.1
-- [Microsoft Azure Functions](https://azure.microsoft.com/pt-br/services/functions/) 3.0
-- [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
-- [Mongoose](https://mongoosejs.com) 5.9.2
-- [validatorjs](https://github.com/skaterdav85/validatorjs) 3.18.1
-- [Nodemailer](https://nodemailer.com/about/) 6.4.6
-- bcryptjs 2.4.3
+Azure Functions, Node.js, Mongoose e MongoDB Atlas. A extensão incorpora contratos de sessão PITACO, quatro séries (fluxo, BPM, SpO₂ DEMO e RED/IR), persistência idempotente por execução e endpoints de leitura. SpO₂ DEMO é experimental, não calibrada e sem finalidade clínica. O modelo legado com index.js e function.json permanece; o deploy documentado utiliza Node.js 22 e Azure Functions Runtime 4.
 
-### Instalação
-1. Baixe o nvm [Windows](https://github.com/coreybutler/nvm-windows/releases) OU [linux](https://github.com/nvm-sh/nvm)
-2. Baixe a Versão dp Node <strong>12.16.1</strong> com:
-```
-nvm install 12.16.1
-```
-3. Instale o Azure Functions com:
-```
-npm install -g azure-functions-core-tools@3 --unsafe-perm true
-```
-4. Rode o comando para instalar as dependencias:
-```
-npm install
-```
-5. crie um arquivo chamado local.settings.json com a seguintes informações:
-```json
-{
-  "IsEncrypted": false,
-  "Values": {
-    "AzureWebJobsStorage": "",
-    "FUNCTIONS_WORKER_RUNTIME": "node",
-    "MongoDbAtlas":"mongodb://usuarioiblueit:senhaiblueit@iblueit-mongo/?retryWrites=true&w=majority Alterar Usuario e senha",
-    "URL_API_IA": "http://127.0.0.1:5000"
-  },
-  "Host": {
-    "CORS": "*",
-    "CORSCredentials": false
-  }
-}
-```
-6. Rode o Script de Start do Azure Function:
-```
-func host start --cors *
-```
-7. Pronto, o Blue_It_BackEnd estará ativo. Para acessá-lo utilize a rota http://localhost:7071
+## Executar localmente
 
-### Repositório GitHub I Blue It 5.0 Flow Psicofisiológico
+- Instale Node.js 22 e Azure Functions Core Tools 4.x.
+- Copie `local.settings.template.json` para `local.settings.json` e configure armazenamento, MongoDbAtlas e serviços auxiliares de um ambiente de teste autorizado. Não publique credenciais. Ajuste CORS à origem autorizada.
 
-- [I Blue It](https://github.com/UDESC-LARVA/iblueit-psychophysiological-flow)
+```bash
+npm ci
+npm test
+npm start
+```
 
-- Acesse o site: [I Blue It Health InfoCharts](https://www.iblueit.com.br)
+API local: http://localhost:7071/api.
 
+## Documentação e qualidade
+
+- [Contrato de leitura](docs/PITACO3_READ_API.md) · [Testes](docs/PITACO3_BACKEND_TESTING.md) · [Marco 04](docs/MARCO_04_ENCERRAMENTO.md)
+- [Azure Functions v4](docs/AZURE_FUNCTIONS_V4_DEPLOY.md) · [CI/CD](https://github.com/PHV00/PITACO3.0-iblueit-server-side/actions) · [Sonar](docs/SONAR_SCOPE_PORTFOLIO.md)
+- [Postman original](https://documenter.getpostman.com/view/10306115/Uz5DoweB) e coleção em utils/ (referências históricas).
+
+## Ecossistema e autoria
+
+[Jogo](https://github.com/PHV00/PITACO3.0-iblueit-psychophysiological-flow) · [Firmware](https://github.com/PHV00/PITACO-V3.0-FRIMEWARE) · [Frontend](https://github.com/PHV00/PITACO3.0-iblueit-health-Infocharts).
+
+O código original e a pesquisa são atribuídos ao UDESC-LARVA. A [MIT License](LICENSE) original e seu aviso de copyright permanecem inalterados. A contribuição PITACO 3.0 é atribuída ao autor da RFC.
